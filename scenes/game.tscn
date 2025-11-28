@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3 uid="uid://ch0pjwbc18waa"]
+
+[ext_resource type="Script" uid="uid://w8nnpro4tnd4" path="res://scripts/Game.cs" id="1_iywne"]
+[ext_resource type="Texture2D" uid="uid://bs4ypecq60jjx" path="res://assets/background-table.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://balfc6uk0giis" path="res://scenes/paddle.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dhabs3fxf4gxp" path="res://scenes/ball.tscn" id="3_lbhrr"]
+[ext_resource type="FontFile" uid="uid://bw46lw8sh6i2n" path="res://assets/determination-mono.ttf" id="5_gee14"]
+[ext_resource type="PackedScene" uid="uid://dc4aje0547x5k" path="res://scenes/hor_wall.tscn" id="6_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://3hcw036e45xr" path="res://scenes/vert_wall.tscn" id="7_gee14"]
+[ext_resource type="AudioStream" uid="uid://cvqlxtgso8tfh" path="res://assets/sfx_game_music.wav" id="7_u5sy4"]
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_iywne")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(320, 180)
+texture = ExtResource("1_uwrxv")
+
+[node name="paddleLeft" parent="." instance=ExtResource("2_lnu2h")]
+position = Vector2(15, 160)
+
+[node name="paddleRight" parent="." instance=ExtResource("2_lnu2h")]
+position = Vector2(625, 159)
+PlayerID = 2
+
+[node name="ball" parent="." instance=ExtResource("3_lbhrr")]
+position = Vector2(319, 175)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="labelScoreRight" type="Label" parent="UI"]
+offset_left = 458.0
+offset_top = 61.0
+offset_right = 498.0
+offset_bottom = 84.0
+theme_override_fonts/font = ExtResource("5_gee14")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="labelScoreLeft" type="Label" parent="UI"]
+offset_left = 156.0
+offset_top = 63.0
+offset_right = 196.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("5_gee14")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="walls" type="Node" parent="."]
+
+[node name="down" parent="walls" instance=ExtResource("6_u5sy4")]
+position = Vector2(322, 336.99997)
+scale = Vector2(0.55, 0.55)
+
+[node name="up" parent="walls" instance=ExtResource("6_u5sy4")]
+position = Vector2(318, 23)
+scale = Vector2(0.55, 0.55)
+
+[node name="left" parent="walls" instance=ExtResource("7_gee14")]
+position = Vector2(-37, 212)
+
+[node name="right" parent="walls" instance=ExtResource("7_gee14")]
+position = Vector2(677, 349)
+
+[node name="SfxGameMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_u5sy4")
+autoplay = true

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://3hcw036e45xr"]
+
+[ext_resource type="Script" uid="uid://bf6y6sh5kp8f4" path="res://scripts/VertWall.cs" id="1_8nwjl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgond"]
+size = Vector2(256, 6)
+
+[node name="wall" type="Area2D"]
+script = ExtResource("1_8nwjl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_mgond")
+debug_color = Color(0.6933144, 0.0037345611, 0.99460155, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

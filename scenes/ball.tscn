@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://dhabs3fxf4gxp"]
+
+[ext_resource type="Texture2D" uid="uid://b544toea03u20" path="res://assets/pong.png" id="1_7s4qf"]
+[ext_resource type="Script" uid="uid://lviluimhpb8m" path="res://scripts/Ball.cs" id="1_cxlvu"]
+[ext_resource type="AudioStream" uid="uid://tc3qxpivirhi" path="res://assets/sfx_hit.ogg" id="3_f7cbr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]
+radius = 17.0
+
+[node name="ball" type="CharacterBody2D"]
+script = ExtResource("1_cxlvu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_7s4qf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cxlvu")
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(105, -37)
+stream = ExtResource("3_f7cbr")
+max_distance = 1000.0
